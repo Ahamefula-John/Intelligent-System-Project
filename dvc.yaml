@@ -1,0 +1,59 @@
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+      - src/data_ingestion.py
+      - data/raw/intelligent_system_weather_dataset.csv
+      - data/raw/FAOSTAT_data_en_6-2-2026.csv
+    outs:
+      - data/interim/train_raw.csv
+      - data/interim/val_raw.csv
+      - data/interim/test_raw.csv
+
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+      - src/data_preprocessing.py
+      - data/interim/train_raw.csv
+      - data/interim/val_raw.csv
+      - data/interim/test_raw.csv
+    outs:
+      - data/processed/x_train.csv
+      - data/processed/x_val.csv
+      - data/processed/x_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_val.csv
+      - data/processed/y_test.csv
+      - models/yield_scaler.pkl
+      - models/yield_scaler.pkl
+      - models/yield_scaler.pkl
+
+  model_building:
+    cmd: python src/model_building.py
+    deps: 
+      - src/model_building.py
+      - data/processed/x_train.csv
+      - data/processed/x_val.csv
+      - data/processed/x_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_val.csv
+      - data/processed/y_test.csv
+    outs:
+      - models/crop_yields_xgb_model.json
+      - data/predictions/train_predictions.csv
+      - data/predictions/val_predictions.csv
+      - data/predictions/test_predictions.csv
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps: 
+      - src/model_evaluation.py
+      - data/processed/x_train.csv
+      - data/processed/x_val.csv
+      - data/processed/x_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_val.csv
+      - data/processed/y_test.csv
+    outs: 
+      - metrics/scores.json:
+          cache: false
+    

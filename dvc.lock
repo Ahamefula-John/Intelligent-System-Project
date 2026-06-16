@@ -1,0 +1,162 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/FAOSTAT_data_en_6-2-2026.csv
+      hash: md5
+      md5: cdfd7fce2772ccb4a31cb865f5ecca7f
+      size: 461901
+    - path: data/raw/intelligent_system_weather_dataset.csv
+      hash: md5
+      md5: 86992a49fa6358dbfb1a833a5110c83c
+      size: 2425302
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 69773350530d534c3150263620283fbb
+      size: 1540
+    outs:
+    - path: data/interim/test_raw.csv
+      hash: md5
+      md5: ca777655efded6fcd8fa5a4f5adc8844
+      size: 16918388
+    - path: data/interim/train_raw.csv
+      hash: md5
+      md5: 006dd787ec3d3ae0f25b0742738411e2
+      size: 63171405
+    - path: data/interim/val_raw.csv
+      hash: md5
+      md5: 661e23a8c98d3f5330717b4cc315bfc3
+      size: 31012813
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/interim/test_raw.csv
+      hash: md5
+      md5: ca777655efded6fcd8fa5a4f5adc8844
+      size: 16918388
+    - path: data/interim/train_raw.csv
+      hash: md5
+      md5: 006dd787ec3d3ae0f25b0742738411e2
+      size: 63171405
+    - path: data/interim/val_raw.csv
+      hash: md5
+      md5: 661e23a8c98d3f5330717b4cc315bfc3
+      size: 31012813
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: a9e10f73b5d44e7b23f7a732dd1b4bfb
+      size: 2995
+    outs:
+    - path: data/processed/x_test.csv
+      hash: md5
+      md5: be8489b9731a58033c3303c4a6d947e9
+      size: 22870206
+    - path: data/processed/x_train.csv
+      hash: md5
+      md5: 0f61937b0a3facd990a5c4e756075cbb
+      size: 85698414
+    - path: data/processed/x_val.csv
+      hash: md5
+      md5: f6c1d48223932786ad1d961d6e913a1f
+      size: 41940857
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 64a5752ca90fdc3d7c18d8bb104ef522
+      size: 2090449
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 0066233394272e53d62b48a89431ed78
+      size: 7815672
+    - path: data/processed/y_val.csv
+      hash: md5
+      md5: 706dcd7e04cd4ef7ff8ac56e82fe5511
+      size: 3835735
+    - path: models/yield_scaler.pkl
+      hash: md5
+      md5: 80b0cdb980c01477c885d9b44bf838b5
+      size: 719
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/x_test.csv
+      hash: md5
+      md5: be8489b9731a58033c3303c4a6d947e9
+      size: 22870206
+    - path: data/processed/x_train.csv
+      hash: md5
+      md5: 0f61937b0a3facd990a5c4e756075cbb
+      size: 85698414
+    - path: data/processed/x_val.csv
+      hash: md5
+      md5: f6c1d48223932786ad1d961d6e913a1f
+      size: 41940857
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 64a5752ca90fdc3d7c18d8bb104ef522
+      size: 2090449
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 0066233394272e53d62b48a89431ed78
+      size: 7815672
+    - path: data/processed/y_val.csv
+      hash: md5
+      md5: 706dcd7e04cd4ef7ff8ac56e82fe5511
+      size: 3835735
+    - path: src/model_building.py
+      hash: md5
+      md5: 5b8e3d55db0a5264dc1ef4e8f07028cb
+      size: 1426
+    outs:
+    - path: data/predictions/test_predictions.csv
+      hash: md5
+      md5: bd8929bae39a8ca491e539f952163747
+      size: 1143139
+    - path: data/predictions/train_predictions.csv
+      hash: md5
+      md5: ba7197055a1b4aadbd8afe48372d50f6
+      size: 4259725
+    - path: data/predictions/val_predictions.csv
+      hash: md5
+      md5: 86483692cf314b3a2051fbd921855181
+      size: 2095532
+    - path: models/crop_yields_xgb_model.json
+      hash: md5
+      md5: fe0a34992da6c056f96a4b04424800d7
+      size: 799301
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/x_test.csv
+      hash: md5
+      md5: be8489b9731a58033c3303c4a6d947e9
+      size: 22870206
+    - path: data/processed/x_train.csv
+      hash: md5
+      md5: 0f61937b0a3facd990a5c4e756075cbb
+      size: 85698414
+    - path: data/processed/x_val.csv
+      hash: md5
+      md5: f6c1d48223932786ad1d961d6e913a1f
+      size: 41940857
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 64a5752ca90fdc3d7c18d8bb104ef522
+      size: 2090449
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 0066233394272e53d62b48a89431ed78
+      size: 7815672
+    - path: data/processed/y_val.csv
+      hash: md5
+      md5: 706dcd7e04cd4ef7ff8ac56e82fe5511
+      size: 3835735
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 28a7faa2d9f82a3b97b976023850a3ba
+      size: 1357
+    outs:
+    - path: metrics/scores.json
+      hash: md5
+      md5: e750317126390db68589895a1ddc63e3
+      size: 289
